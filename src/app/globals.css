@@ -1,0 +1,218 @@
+/* ════════════════════════════════════════════════
+   Design System — CSS Custom Properties
+   ════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Background & Surfaces */
+  --bg-primary: #06060b;
+  --bg-secondary: #0d0d14;
+  --surface-elevated: rgba(255, 255, 255, 0.035);
+  --surface-glass: rgba(255, 255, 255, 0.04);
+
+  /* Text */
+  --text-primary: #f2f2f7;
+  --text-secondary: #9494a8;
+  --text-muted: #5e5e72;
+
+  /* Accent Gradient */
+  --accent-primary: #7c5cfc;
+  --accent-secondary: #5b6cf7;
+  --accent-tertiary: #a78bfa;
+  --accent-pink: #e879f9;
+  --accent-blue: #38bdf8;
+
+  /* Borders */
+  --border-color: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(124, 92, 252, 0.3);
+
+  /* Cards & Chips */
+  --card-bg: rgba(255, 255, 255, 0.025);
+  --card-hover: rgba(255, 255, 255, 0.05);
+  --chip-bg: rgba(255, 255, 255, 0.06);
+
+  /* Skeleton Loading */
+  --skeleton-bg: rgba(255, 255, 255, 0.06);
+  --skeleton-shine: rgba(255, 255, 255, 0.1);
+
+  /* Spacing */
+  --max-width: 1280px;
+  --page-padding: 24px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 40px rgba(124, 92, 252, 0.15);
+
+  /* Header */
+  --header-bg: rgba(6, 6, 11, 0.75);
+  --image-overlay: rgba(6, 6, 11, 0.6);
+}
+
+[data-theme='light'] {
+  --bg-primary: #f5f5f9;
+  --bg-secondary: #eeeef4;
+  --surface-elevated: rgba(0, 0, 0, 0.03);
+  --surface-glass: rgba(0, 0, 0, 0.02);
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #5a5a72;
+  --text-muted: #8e8ea0;
+
+  --accent-primary: #6d4de6;
+  --accent-secondary: #4f5bd5;
+  --accent-tertiary: #7c5cfc;
+  --accent-pink: #d946ef;
+  --accent-blue: #0ea5e9;
+
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(109, 77, 230, 0.3);
+
+  --card-bg: #ffffff;
+  --card-hover: rgba(0, 0, 0, 0.02);
+  --chip-bg: rgba(0, 0, 0, 0.05);
+
+  --skeleton-bg: rgba(0, 0, 0, 0.06);
+  --skeleton-shine: rgba(0, 0, 0, 0.08);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 40px rgba(109, 77, 230, 0.08);
+
+  --header-bg: rgba(245, 245, 249, 0.8);
+  --image-overlay: rgba(245, 245, 249, 0.3);
+}
+
+/* ════════════════════════════════════════════════
+   Reset & Base Styles
+   ════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family:
+    'Golos Text',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Refined background — subtle noise + gradient */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124, 92, 252, 0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 85% 15%, rgba(91, 108, 247, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 30% 20% at 10% 80%, rgba(232, 121, 249, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+  transition: background 0.3s ease;
+}
+
+[data-theme='light'] body::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(109, 77, 230, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 85% 15%, rgba(79, 91, 213, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse 30% 20% at 10% 80%, rgba(217, 70, 239, 0.02) 0%, transparent 50%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ════════════════════════════════════════════════
+   Page Container
+   ════════════════════════════════════════════════ */
+
+.pageContainer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+/* ════════════════════════════════════════════════
+   Utility Animations
+   ════════════════════════════════════════════════ */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ════════════════════════════════════════════════
+   Responsive
+   ════════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+  :root {
+    --page-padding: 16px;
+  }
+}
