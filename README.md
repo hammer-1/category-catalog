@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Category Catalog
+
+A scalable category-based product catalog application built with Next.js, TypeScript, and Material UI.
+
+## Overview
+
+This project follows a layered architecture to keep features maintainable, modular, and easy to scale.
+
+The current codebase is a single frontend repository (not a monorepo yet), but it is organized in a way that can be expanded to multi-app/backend-friendly architecture later.
+
+## Tech Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- React 18
+- Material UI (MUI)
+- CSS Modules
+
+## Architecture
+
+The code is structured with clear separation of concerns:
+
+- `src/app`: Route layer with pages, dynamic routes, loading states, and not-found handling
+- `src/modules`: Feature modules for home, category, and item detail views
+- `src/services`: Application/business orchestration layer
+- `src/repositories`: Data access abstractions and concrete repository implementations
+- `src/data`: Local data source (`catalog.json`)
+- `src/shared`: Shared reusable UI components and theme setup
+- `src/types`: Domain types and contracts
+- `src/utils`: Utility functions
+
+## Features
+
+- Category-wise product browsing
+- Dynamic category and item detail routes
+- Reusable, component-driven UI
+- Loading and not-found UX states
+- Layered design ready for future API/backend integration
+
+## Project Structure
+
+```text
+src/
+  app/
+  modules/
+  services/
+  repositories/
+  data/
+  shared/
+  types/
+  utils/
+```
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and Run (Production)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Recommended deployment platform: [Vercel](https://vercel.com/).
